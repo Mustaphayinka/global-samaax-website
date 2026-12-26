@@ -1,4 +1,5 @@
 import { whatsappLink } from '../data/site'
+import { trackEvent } from '../lib/analytics'
 
 // Floating chat button, visible on every screen.
 export default function WhatsAppButton() {
@@ -8,6 +9,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
+      onClick={() => trackEvent('whatsapp_click', { location: 'floating_button' })}
       className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105"
     >
       <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
